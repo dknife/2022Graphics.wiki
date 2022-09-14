@@ -1,6 +1,6 @@
 [수업으로 돌아가기](https://github.com/dknife/2022Graphics)
 
-'''python
+```python
 
 import math
 
@@ -31,4 +31,4 @@ while True: # 무한 루프
     빗변 = 빗변계산(밑변, 높이)
     print('이 삼각형의 빗변은 ', 빗변, '입니다.')
 
-'''
+```
