@@ -31,10 +31,7 @@ class MyGLWindow(QOpenGLWidget) : # QOpenGLWidget 상속
         glVertex3f( 0,-0.5, 0)
         glEnd()
 
-
-
-
-#### MyWindow 클래스의 끝 ############################
+#### MyGLWindow 클래스의 끝 ############################
 
 def main(argv = sys.argv) :
     ## 윈도우 생성하기
