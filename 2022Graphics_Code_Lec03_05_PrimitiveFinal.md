@@ -40,7 +40,7 @@ POINTS = [ [0,0], [10, 10], [100, 50] ]
 class MyGLWidget(QOpenGLWidget):
 
     def __init__(self, parent = None):
-        super(MyGLWidget, self).__init__(parent)
+        super().__init__(parent)
     
     def initializeGL(self):
         glClearColor(0, 0, 1, 1)
@@ -107,7 +107,7 @@ class MyWindow(QMainWindow) :
         control_layout.addWidget(reset_button)
         
         ### 마우스 입력 및 정점 표시 부분
-        self.pointInput = Drawer(parent=self)
+        self.pointInput = Drawer(parent=self)  
         gui_layout.addWidget(self.pointInput)
 
     def selectPrimitive(self, text):
@@ -124,6 +124,7 @@ class MyWindow(QMainWindow) :
 class Drawer(QWidget):
     def __init__(self, parent = None):
         QWidget.__init__(self, parent)
+        self.parent = parent
         self.painter = QPainter()
 
     def paintEvent(self, event):
@@ -148,6 +149,7 @@ class Drawer(QWidget):
         print(x, y)
         POINTS.append([x, y])
         self.update()
+        self.parent.glWidget.update()
 
 
 
