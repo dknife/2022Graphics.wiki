@@ -8,13 +8,29 @@ from PyQt6.QtWidgets import QApplication, QWidget
 from PyQt6.QtOpenGLWidgets import QOpenGLWidget
 import sys
 
+def drawAxes():
+    glBegin(GL_LINES)
+    # x축 (0,0,0) - (1,0,0)
+    glColor(1, 0, 0) # 빨간색
+    glVertex3f(0,0,0)
+    glVertex3f(1,0,0)
+    # y축
+    glColor(0, 1, 0) # 녹색
+    glVertex3f(0,0,0)
+    glVertex3f(0,1,0)
+    # z축
+    glColor(0, 0, 1) # 파란색
+    glVertex3f(0,0,0)
+    glVertex3f(0,0,1)
+    glEnd()
+
 #### MyWindow 클래스의 시작 ############################
 class MyGLWindow(QOpenGLWidget) : # QOpenGLWidget 상속
 
     def __init__(self):  
         super().__init__()  # 슈퍼클래스 QMainWindow 생성자 실행
 
-        self.setWindowTitle('나의 첫 OpenGL 앱')
+        self.setWindowTitle('glOrtho 연습')
 
     def initializeGL(self) :
         glClearColor(0.1, 0.7, 0.3, 1.0)
@@ -38,6 +54,8 @@ class MyGLWindow(QOpenGLWidget) : # QOpenGLWidget 상속
         glVertex3f( 1, 0.5, 0)
         glVertex3f( 0,-0.5, 0)
         glEnd()
+
+        drawAxes()
 
 #### MyGLWindow 클래스의 끝 ############################
 
