@@ -22,6 +22,7 @@ def drawAxes():
 
 
 def drawHelix():
+    glColor3f(1,1,1)
     glBegin(GL_LINE_STRIP)
     for i in range(1000):
         angle = i/10
