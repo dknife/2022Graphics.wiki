@@ -1,7 +1,6 @@
 [수업으로 돌아가기](https://github.com/dknife/2022Graphics)
 
 ``` python
-
 from OpenGL.GL import *
 from OpenGL.GLU import *
 
@@ -21,7 +20,9 @@ class MyGLWindow(QOpenGLWidget) : # QOpenGLWidget 상속
         glClearColor(0.1, 0.7, 0.3, 1.0)
     
     def resizeGL(self, w: int, h: int) :
-        pass
+        glMatrixMode(GL_PROJECTION)
+        glLoadIdentity()
+        
         
     def paintGL(self):
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT)
