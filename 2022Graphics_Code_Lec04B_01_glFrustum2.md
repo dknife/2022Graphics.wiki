@@ -1,7 +1,6 @@
 [수업으로 돌아가기](https://github.com/dknife/2022Graphics/)
 
 ``` python
-from re import L
 from OpenGL.GL import *
 from OpenGL.GLU import *
 
