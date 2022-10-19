@@ -63,9 +63,11 @@ class MyWindow(QMainWindow):
         self.setCentralWidget(self.glWidget)
 
     def keyPressEvent(self, e):
-
+        small_step = np.array([0.1])
         if e.key() == Qt.Key.Key_W:
-            print('전진')
+            self.glWidget.p += small_step * self.glWidget.d
+        
+        self.glWidget.update()
 
         
 def main(argv = sys.argv):
