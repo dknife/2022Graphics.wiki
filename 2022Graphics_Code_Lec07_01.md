@@ -81,7 +81,7 @@ class MyGLWidget(QOpenGLWidget):
         self.angle = 0
     
     def initializeGL(self):
-        glClearColor(0.0, 1.0, 1.0, 1.0)
+        glClearColor(0.0, 0.0, 0.0, 1.0)
 
         self.meshLoader = MeshLoader() # 메시 로더 생성
         self.meshLoader.loadData('./sphere.txt')
@@ -118,7 +118,7 @@ class MyWindow(QMainWindow):
 def main(argv = []):
     app = QApplication(argv)
     window = MyWindow('변환의 이해')
-    window.setFixedSize(1000, 1000)
+    window.setFixedSize(600, 600)
     window.show()
     app.exec()
 
