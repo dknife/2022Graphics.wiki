@@ -54,18 +54,6 @@ class MeshLoader:
 
     def draw(self):
 
-        glBegin(GL_TRIANGLES)
-        for i in range(self.nF):
-            verts = self.idxBuffer[i*3: i*3+3]
-            glColor3fv(  ( self.vertexBuffer[verts[0]*3 : verts[0]*3 +3] + np.array([1])) / 2.0 )
-            glVertex3fv( self.vertexBuffer[verts[0]*3 : verts[0]*3 +3] )
-            glColor3fv(  ( self.vertexBuffer[verts[1]*3 : verts[1]*3 +3] + np.array([1])) / 2.0 )
-            glVertex3fv( self.vertexBuffer[verts[1]*3 : verts[1]*3 +3] )
-            glColor3fv(  ( self.vertexBuffer[verts[2]*3 : verts[2]*3 +3] + np.array([1])) / 2.0 )
-            glVertex3fv( self.vertexBuffer[verts[2]*3 : verts[2]*3 +3] )
-        glEnd()
-
-        glColor3f(0,0,1)
         for i in range(self.nF):
             verts = self.idxBuffer[i*3: i*3+3]
             glBegin(GL_LINE_LOOP)
@@ -73,6 +61,8 @@ class MeshLoader:
             glVertex3fv( self.vertexBuffer[verts[1]*3 : verts[1]*3 +3] )
             glVertex3fv( self.vertexBuffer[verts[2]*3 : verts[2]*3 +3] )
             glEnd()
+        
+        drawAxes()
 
     def make_displayList(self):
         self.list = glGenLists(1)
@@ -94,7 +84,7 @@ class MyGLWidget(QOpenGLWidget):
         glClearColor(0.0, 1.0, 1.0, 1.0)
 
         self.meshLoader = MeshLoader() # 메시 로더 생성
-        self.meshLoader.loadData('./skull.txt')
+        self.meshLoader.loadData('./sphere.txt')
         self.meshLoader.make_displayList()
         
         glEnable(GL_DEPTH_TEST) ########################
@@ -109,13 +99,12 @@ class MyGLWidget(QOpenGLWidget):
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT) ###############
         glMatrixMode(GL_MODELVIEW)
         glLoadIdentity()
-        gluLookAt(2,2,2, 0,0,0, 0,1,0)
+        gluLookAt(0,0,10, 0,0,0, 0,1,0)
 
         drawAxes()
         
-        glRotatef(self.angle, 0, 1, 0)
+        glColor3f(1,0,0)
         self.meshLoader.draw_list()
-        self.angle += 5
 
 
 class MyWindow(QMainWindow):
@@ -125,23 +114,15 @@ class MyWindow(QMainWindow):
         self.glWidget = MyGLWidget()
         self.setCentralWidget(self.glWidget)
 
-        self.timer = QTimer(self)
-        self.timer.setInterval(1)
-        self.timer.timeout.connect(self.timeout)
-        self.timer.start()
-
-    def timeout(self):
-        self.glWidget.update()
 
 def main(argv = []):
     app = QApplication(argv)
-    window = MyWindow('메시 읽기')
+    window = MyWindow('변환의 이해')
     window.setFixedSize(1000, 1000)
     window.show()
     app.exec()
 
 if __name__ == '__main__':
     main(sys.argv)
-
 
 ```
