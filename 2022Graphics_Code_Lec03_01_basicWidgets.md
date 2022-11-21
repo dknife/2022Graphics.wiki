@@ -1,14 +1,14 @@
 [수업으로 돌아가기](https://github.com/dknife/2022Graphics)
 
 ``` python
-from PyQt5.QtWidgets import QApplication, QMainWindow
-from PyQt5.QtWidgets import QVBoxLayout, QHBoxLayout
-from PyQt5.QtWidgets import QWidget
+from PyQt6.QtWidgets import QApplication, QMainWindow
+from PyQt6.QtWidgets import QVBoxLayout, QHBoxLayout
+from PyQt6.QtWidgets import QWidget
 
-from PyQt5.QtWidgets import QGroupBox, QPushButton
-from PyQt5.QtCore import *
+from PyQt6.QtWidgets import QGroupBox, QPushButton
+from PyQt6.QtCore import *
 
-from PyQt5.QtGui import QPainter, QPen  # 그리기 위짓
+from PyQt6.QtGui import QPainter, QPen  # 그리기 위짓
 
 import sys
 import numpy as np
