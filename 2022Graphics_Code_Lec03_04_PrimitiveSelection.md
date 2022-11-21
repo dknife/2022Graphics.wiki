@@ -1,11 +1,22 @@
 [수업으로 돌아가기](https://github.com/dknife/2022Graphics/)
 
 ```
-## OpenGL import 
+### OpenGL ###################
 from OpenGL.GL import *
 from OpenGL.GLU import *
-## 추가로 필요한 패키지
-from PyQt5.QtWidgets import QOpenGLWidget, QComboBox
+##############################
+
+#### 추가로 필요한 패키지
+from PyQt6.QtWidgets import  QComboBox
+from PyQt6.QtOpenGLWidgets import QOpenGLWidget
+##############################
+
+from PyQt6.QtWidgets import QApplication, QMainWindow, QVBoxLayout, QHBoxLayout, QWidget
+from PyQt6.QtWidgets import QGroupBox, QPushButton
+from PyQt6.QtCore import *
+from PyQt6.QtGui import QPainter, QPen
+import sys
+
 
 #### 프리미티브 선택을 위한 데이터
 
@@ -22,16 +33,6 @@ PRIMITIVE_VALUES = [GL_POINTS, GL_LINES, GL_LINE_STRIP,
 selected = 0
             
 
-from PyQt5.QtWidgets import QApplication, QMainWindow
-from PyQt5.QtWidgets import QVBoxLayout, QHBoxLayout
-from PyQt5.QtWidgets import QWidget
-
-from PyQt5.QtWidgets import QGroupBox, QPushButton
-from PyQt5.QtCore import *
-
-from PyQt5.QtGui import QPainter, QPen  # 그리기 위짓
-
-import sys
 
 ### 기본적인 점을 제공한다.
 # 하나의 점은 2차원 좌표로 다루어짐 (x,y) => [x, y] 리스트
@@ -110,9 +111,9 @@ class Drawer(QWidget):
         nPoints = len(POINTS)
 
         for i in range(nPoints):
-            self.painter.setPen(QPen(Qt.red, 6)) # 그릴 붓 설정
+            self.painter.setPen(QPen(Qt.GlobalColor.red, 6)) # 그릴 붓 설정
             self.painter.drawPoint(POINTS[i][0], POINTS[i][1] ) 
-            self.painter.setPen(QPen(Qt.blue, 1))# 그릴 붓 변경
+            self.painter.setPen(QPen(Qt.GlobalColor.blue, 1))# 그릴 붓 변경
             if i>0:
                 self.painter.drawLine(
                     POINTS[i-1][0], POINTS[i-1][1],
@@ -120,7 +121,7 @@ class Drawer(QWidget):
         self.painter.end()
 
     def mousePressEvent(self, event): # 마우스 클릭 처리 오버라이딩
-        x, y = event.x(), event.y()
+        x, y = event.position().x(), event.position().y()
         print(x, y)
         POINTS.append([x, y])
         self.update()
@@ -136,5 +137,6 @@ def main(argv=sys.argv):
 
 if __name__ == '__main__':
     main(sys.argv)
+
 
 ```
