@@ -2,14 +2,14 @@
 
 
 ``` python
-from PyQt5.QtWidgets import QApplication, QMainWindow
-from PyQt5.QtWidgets import QVBoxLayout, QHBoxLayout
-from PyQt5.QtWidgets import QWidget
+from PyQt6.QtWidgets import QApplication, QMainWindow
+from PyQt6.QtWidgets import QVBoxLayout, QHBoxLayout
+from PyQt6.QtWidgets import QWidget
 
-from PyQt5.QtWidgets import QGroupBox, QPushButton
-from PyQt5.QtCore import *
+from PyQt6.QtWidgets import QGroupBox, QPushButton
+from PyQt6.QtCore import *
 
-from PyQt5.QtGui import QPainter, QPen  # 그리기 위짓
+from PyQt6.QtGui import QPainter, QPen  # 그리기 위짓
 
 import sys
 
@@ -48,7 +48,7 @@ class Drawer(QWidget):
         global POINTS
 
         self.painter.begin(self)
-        self.painter.setPen(QPen(Qt.red, 6)) # 그릴 붓 설정
+        self.painter.setPen(QPen(Qt.GlobalColor.red, 6)) # 그릴 붓 설정
 
         nPoints = len(POINTS)
         for i in range(nPoints):
@@ -65,5 +65,4 @@ def main(argv=sys.argv):
 
 if __name__ == '__main__':
     main(sys.argv)
-
 ```
